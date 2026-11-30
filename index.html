@@ -35,8 +35,12 @@
   .pop td.n { text-align: right; font-variant-numeric: tabular-nums; padding-left: 18px; }
   .pop tr.tot td { border-top: 1px solid #c9c0aa; font-weight: 700; }
   .pop a { display: inline-block; margin-top: 9px; background: #d4967d; color: #fff !important; text-decoration: none; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-  #layerspanel { position: absolute; top: 10px; left: 10px; z-index: 800; width: 258px; max-height: calc(100% - 20px); overflow-y: auto; background: rgba(255,253,248,.97); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.28); padding: 12px; font-size: 13px; }
+  #layerspanel { position: absolute; bottom: 10px; left: 10px; z-index: 800; width: 258px; max-height: calc(100% - 20px); overflow-y: auto; background: rgba(255,253,248,.97); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.28); padding: 12px; font-size: 13px; }
+  #layerspanel .panelhead { display: flex; align-items: center; justify-content: space-between; }
   #layerspanel h2 { font-family: Georgia, serif; font-size: 15px; margin-bottom: 8px; }
+  #layerspanel .panelhead h2 { margin-bottom: 0; }
+  #panelcollapse { border: 1px solid #b9ac8f; background: #f4f1ea; border-radius: 6px; width: 24px; height: 24px; line-height: 1; font-size: 16px; cursor: pointer; color: #303636; flex: none; }
+  #layersbody { margin-top: 8px; }
   .lcard { border: 1px solid #ddd3bd; border-radius: 10px; padding: 9px 10px; margin-bottom: 9px; background: #fffdf8; }
   .lrow { display: flex; align-items: center; gap: 8px; margin: 5px 0; flex-wrap: wrap; }
   .lname { font-weight: 700; flex: 1; word-break: break-all; }
@@ -71,7 +75,8 @@
   <div id="mapwrap">
     <div id="map"></div>
     <div id="layerspanel">
-      <h2>Layers</h2>
+      <div class="panelhead"><h2>Layers</h2><button id="panelcollapse" title="Collapse panel" aria-label="Collapse layers panel">−</button></div>
+      <div id="layersbody">
       <div class="lcard">
         <div class="lrow"><span class="lname">Library holdings (counties)</span></div>
         <div class="lrow"><label>Transparency <input type="range" id="datatrans" min="0" max="95" step="1" value="18"></label></div>
@@ -79,6 +84,7 @@
       </div>
       <div id="overlaylist"></div>
       <div id="paneldisclaimer"><b>Your files stay yours.</b> Shapefiles are opened and drawn entirely in your browser on this device. They are never uploaded to or stored on any server, and anything you load disappears when you close this page.</div>
+      </div>
     </div>
   </div>
   <footer>County-level inventory: 8,661,090 documents itemized across 1,069 counties in 20 states; the full collection holds 15,301,719 documents, with completion and production records inventoried at the state level. <b>Your files stay yours:</b> shapefiles you load are opened and drawn entirely in your browser on this device. They are never uploaded to or stored on any server, and anything you load disappears when you close this page.</footer>
@@ -327,6 +333,14 @@ document.getElementById("shpfile").addEventListener("change", function(e) {
 var panel = document.getElementById("layerspanel");
 document.getElementById("layertoggle").addEventListener("click", function() {
   panel.style.display = panel.style.display === "none" ? "block" : "none";
+});
+var layersbody = document.getElementById("layersbody");
+var panelcollapse = document.getElementById("panelcollapse");
+panelcollapse.addEventListener("click", function() {
+  var collapsed = layersbody.style.display === "none";
+  layersbody.style.display = collapsed ? "block" : "none";
+  panelcollapse.textContent = collapsed ? "−" : "+";
+  panelcollapse.title = collapsed ? "Collapse panel" : "Expand panel";
 });
 if (window.innerWidth < 640) panel.style.display = "none";
 
