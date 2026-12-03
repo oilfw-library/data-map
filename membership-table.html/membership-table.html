@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership Options — Table Image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--teal:#495A58;--teal-dark:#354442;--teal-light:#E8ECEB;--peach:#D4967D;--bg:#F7F3ED;--surface:#FFFFFF;--surface-2:#F1EBE3;--ink:#303636;--muted:#6B7774;--line:#DDD5C8;--line-strong:#C9BEB0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'Almarai',Arial,sans-serif;padding:40px 0;}
+#table-card{width:1600px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(73,90,88,.08),0 8px 24px rgba(73,90,88,.07);}
+table{width:100%;border-collapse:collapse;}
+thead th{background:var(--teal);color:#fff;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:30px;text-align:left;padding:24px 30px;}
+tbody td{padding:22px 30px;font-size:23px;color:var(--ink);border-top:1px solid var(--line);vertical-align:middle;}
+tbody tr:nth-child(even){background:#FAF8F4;}
+tbody tr.best{background:var(--teal-light);}
+td.membership{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:28px;white-space:nowrap;}
+td.price{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:30px;white-space:nowrap;}
+td.permo{font-size:23px;color:var(--muted);white-space:nowrap;}
+td.highlights{font-size:22px;line-height:1.5;color:var(--ink);}
+#download-btn{display:block;margin:28px auto 0;padding:14px 30px;font-family:'Almarai',Arial,sans-serif;font-size:20px;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:10px;cursor:pointer;}
+#status{text-align:center;color:var(--muted);font-size:16px;margin-top:12px;}
+</style>
+</head>
+<body>
+<div id="table-card">
+<table>
+<thead>
+<tr><th>Membership</th><th>Price</th><th>Per month</th><th>Highlights</th></tr>
+</thead>
+<tbody>
+<tr><td class="membership">Daily</td><td class="price">$100</td><td class="permo">—</td><td class="highlights">One day of access to the library and collections</td></tr>
+<tr><td class="membership">Monthly</td><td class="price">$250</td><td class="permo">$250/mo</td><td class="highlights">One month of access</td></tr>
+<tr><td class="membership">Quarterly</td><td class="price">$600</td><td class="permo">$200/mo</td><td class="highlights">Three months of access</td></tr>
+<tr class="best"><td class="membership">Annual</td><td class="price">$2,200</td><td class="permo">$183/mo</td><td class="highlights">Twelve months of access — Best Deal</td></tr>
+<tr><td class="membership">Annual+</td><td class="price">$3,000</td><td class="permo">$250/mo</td><td class="highlights">Twelve months, plus free tech-talk admission, discounted core workshops, 1 free librarian hour per month, and read-only access to the full digital catalog</td></tr>
+<tr><td class="membership">Corporate</td><td class="price">$5,000/yr</td><td class="permo">$417/mo</td><td class="highlights">Twelve months, unlimited employees</td></tr>
+<tr><td class="membership">Corporate+</td><td class="price">$6,500/yr</td><td class="permo">$542/mo</td><td class="highlights">Twelve months, unlimited employees, plus free tech-talk admission, discounted core workshops, 4 free librarian hours per month, and read-only access to the full digital catalog</td></tr>
+</tbody>
+</table>
+</div>
+<button id="download-btn">Download table as PNG (2x)</button>
+<div id="status">Rendered at 1600 px wide; the PNG downloads at 3200 px (2x).</div>
+<script>
+document.getElementById('download-btn').addEventListener('click', function(){
+  var btn = this;
+  btn.textContent = 'Rendering...';
+  html2canvas(document.getElementById('table-card'), {scale:2, backgroundColor:'#ffffff'}).then(function(canvas){
+    var a = document.createElement('a');
+    a.download = 'oilfw-membership-options-table.png';
+    a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    btn.textContent = 'Download table as PNG (2x)';
+    document.getElementById('status').textContent = 'PNG downloaded (' + canvas.width + ' x ' + canvas.height + ').';
+  }).catch(function(err){
+    btn.textContent = 'Download table as PNG (2x)';
+    document.getElementById('status').textContent = 'Render failed: ' + err;
+  });
+});
+</script>
+</body>
+</html>
