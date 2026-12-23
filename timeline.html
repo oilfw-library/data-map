@@ -16,7 +16,7 @@
   .tl-head h2{font-size:31px; letter-spacing:.01em;}
   .tl-head p{color:var(--muted); font-size:16.5px; margin-top:4px;}
   .tl-scroll{overflow-x:auto; overflow-y:hidden; padding:64px 6px 58px; scrollbar-width:thin; -webkit-overflow-scrolling:touch;}
-  .tl-track{position:relative; min-width:1820px; height:0;}
+  .tl-track{position:relative; min-width:2600px; height:0;}
   .tl-line{position:absolute; left:0; right:26px; top:0; height:4px; border-radius:2px; transform-origin:left center;
     background:linear-gradient(90deg, var(--line), var(--teal));}
   .tl-wrap.play .tl-line{animation:tlDraw 1.6s ease forwards;}
@@ -40,17 +40,17 @@
   .tl-stem{position:absolute; left:50%; transform:translateX(-50%); width:2px; background:var(--line); opacity:.65;}
   .tl-point.up .tl-stem{bottom:2px; height:34px;}
   .tl-point.down .tl-stem{top:2px; height:34px;}
-  .tl-card{margin:2px auto 10px; max-width:1215px; background:var(--card); border:1px solid var(--card-border);
-    border-radius:19px; padding:27px 30px; display:flex; gap:24px; align-items:flex-start;}
-  .tl-photo{flex:0 0 284px; width:284px; height:203px; border-radius:14px; border:1px dashed #b7a97f;
-    display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:17px; text-align:center; padding:11px; background:#fdfaf1;}
-  .tl-photo img{width:100%; height:100%; object-fit:cover; border-radius:14px; display:block;}
+  .tl-card{margin:2px auto 10px; max-width:900px; background:var(--card); border:1px solid var(--card-border);
+    border-radius:14px; padding:20px 22px; display:flex; gap:18px; align-items:flex-start;}
+  .tl-photo{flex:0 0 210px; width:210px; height:150px; border-radius:10px; border:1px dashed #b7a97f;
+    display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12.5px; text-align:center; padding:8px; background:#fdfaf1;}
+  .tl-photo img{width:100%; height:100%; object-fit:cover; border-radius:10px; display:block;}
   .tl-photo.has{border:none; padding:0; background:none;}
-  .tl-body h3{font-size:31px; margin-bottom:2px;}
-  .tl-body .tl-y{color:var(--teal-dark); font-weight:700; font-size:18px; letter-spacing:.06em; text-transform:uppercase;}
-  .tl-body p{font-size:23px; line-height:1.5; margin-top:6px;}
-  .tl-body a.tl-link{display:inline-block; margin-top:14px; color:#fff; background:var(--teal); text-decoration:none;
-    padding:11px 19px; border-radius:999px; font-size:19px; font-weight:600;}
+  .tl-body h3{font-size:23px; margin-bottom:2px;}
+  .tl-body .tl-y{color:var(--teal-dark); font-weight:700; font-size:13.5px; letter-spacing:.06em; text-transform:uppercase;}
+  .tl-body p{font-size:17px; line-height:1.5; margin-top:6px;}
+  .tl-body a.tl-link{display:inline-block; margin-top:10px; color:#fff; background:var(--teal); text-decoration:none;
+    padding:8px 14px; border-radius:999px; font-size:14px; font-weight:600;}
   .tl-body a.tl-link:hover{background:var(--teal-dark);}
   .tl-nav{display:flex; justify-content:center; gap:10px; margin-top:2px;}
   .tl-nav button{font:inherit; font-size:14px; font-weight:600; color:var(--teal-dark); background:#fff;
@@ -60,7 +60,7 @@
   @media (max-width:640px){
     .tl-head h2{font-size:21px;}
     .tl-card{flex-direction:column;}
-    .tl-photo{flex:none; width:100%; height:203px;}
+    .tl-photo{flex:none; width:100%; height:150px;}
   }
 </style>
 </head>
@@ -104,9 +104,18 @@
     {year:"2000", title:"The Tornado and the Move", text:"On March 28, 2000, an F3 tornado tears through downtown Fort Worth. Flooding drives the library out of its Mallick Tower home, and it relocates to the basement of the Petroleum Building.", photo:"https://oilfw-library.github.io/data-map/fort-worth-tornado-2000.png", link:null},
     {year:"2000", title:"The Barnett Shale Symposium", text:"On September 28, 2000, the library hosts the Barnett Shale Symposium at the Petroleum Club of Fort Worth, a fundraiser introduced by President Larry Brodon. Bo Henk, Rick Gonzalez, Lance Lammons, Ray Walker, and Scott Reeves present the Barnett's geology and the waterfrac techniques that would help unlock it, years before the play remakes Fort Worth.", photo:"https://oilfw-library.github.io/data-map/barnett-symposium-2000.png", fit:"contain", link:null},
     {year:"2001", title:"Devon Buys Mitchell", text:"Devon's acquisition of Mitchell Energy turns the Barnett into an industry-wide play; within a few years rigs are drilling beside Fort Worth neighborhoods and the airport.", photo:null, link:null},
+    {year:"2018", title:"Tech Talks Begin: The Hene Course", text:"On February 27\u201328, 2018, the library hosts its first short course: the Fort Worth Geological Society's Basic Well Log Analysis classes, taught by Schlumberger's Paul Hene to nearly 60 students. The library's newsletter calls it a packed house, and the course grows into the library's quarterly Tech Talk series.", photo:null, link:null},
+    {year:"2018", title:"The First Core Workshop", text:"Weatherford Labs fills the house on July 10\u201311, 2018 with a free two-day core evaluation workshop; registration filled the day it opened. Hands-on core workshops have been a library tradition ever since.", photo:null, link:null},
+    {year:"2018", title:"50,000 Scout Tickets From Range Resources", text:"In September 2018 the library receives an incredible donation: over 50,000 Oklahoma scout tickets from Range Resources, one of the largest single additions to the ticket collection.", photo:null, link:null},
+    {year:"2019", title:"Scanning Comes In-House", text:"By July 2019 the library's NeuraLog scanner is up and running and the library is offering log scanning services, the start of digitizing the stacks from inside the building.", photo:null, link:null},
+    {year:"2019", title:"The Rocky Mountain Collection Arrives", text:"In November 2019 the Rocky Mountain Collection arrives at the library and is inventoried and organized into the stacks.", photo:null, link:null},
+    {year:"2020", title:"A Digitization Partnership", text:"In February 2020 the library establishes a digitization partnership with Nair Innovations, a known and trusted digitization firm, to move the analog collection toward digital.", photo:null, link:null},
     {year:"2022", title:"The NthDS Partnership Begins", text:"OILFW partners with NthDS to digitize analog well logs on demand, the library's bridge from paper to digital.", photo:null, link:null},
-    {year:"2024", title:"Tech Talks Begin", text:"OILFW starts hosting Tech Talks, working geologists presenting to the local community at the library.", photo:"https://oilfw-library.github.io/data-map/tech-talks.jpg", link:null},
-    {year:"2024", title:"Core Workshops Begin", text:"The first annual core workshop, the OILFW-STARR Strawn Core Workshop of September 11, 2024, starts a hands-on tradition of working real core.", photo:"https://oilfw-library.github.io/data-map/strawn-workshop.jpg", link:null},
+    {year:"2022", title:"Tech Talks Restart", text:"After the COVID pause, the library restarts its Tech Talk programming in 2022, the same year it launches its Member Discount Program and hosts its first library happy hour, drawing 52 guests on March 9, 2022.", photo:null, link:null},
+    {year:"2023", title:"The First AI Talk", text:"On November 8, 2023, the library hosts 'AI in O.I.L.,' its first artificial intelligence tech talk, presented with EOG and featuring speakers from NthDS and Novi Labs before 65 registrants.", photo:null, link:null},
+    {year:"2024", title:"The Biggest Talk on Record", text:"The July 17, 2024 Tech Talk on alternative wellbore use, covering CCUS, hydrothermal energy, and lithium, draws 112 registrations, the largest in the library's records.", photo:null, link:null},
+    {year:"2024", title:"The Strawn Core Workshop", text:"On September 11, 2024, the library teams up with EOG and the Bureau of Economic Geology's STARR group for a full-day workshop on the Strawn Play of north-central Texas, with industry experts and board member Trey Cortez among the speakers.", photo:"https://oilfw-library.github.io/data-map/strawn-workshop.jpg", link:null},
+    {year:"2024", title:"The Walter Lloyd Gibbs Jr. Collection", text:"In December 2024 the family of the late Walter Lloyd Gibbs Jr. of Bowie, Texas donates his collection of well logs, mud logs, base maps, and prospect files from Grayson, Denton, Montague, and Cooke counties.", photo:null, link:null},
     {year:"2026", title:"OIL on the Lake", text:"The library gathers at Mosque Point Park on Lake Worth for the OIL on the Lake Shoreline Social.", photo:"https://oilfw-library.github.io/data-map/oil-on-the-lake-crowd.jpg", link:null},
     {year:"2026", title:"The Archive Starts Going Live", text:"OILFW data reaches the NDEX marketplace and the library launches its multiyear project to digitize the collection, with most of the archive still in analog form.", photo:"https://oilfw-library.github.io/data-map/ndex-map.jpg", link:null}
   ];
