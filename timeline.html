@@ -42,10 +42,12 @@
   .tl-point.down .tl-stem{top:2px; height:34px;}
   .tl-card{margin:2px auto 10px; max-width:900px; background:var(--card); border:1px solid var(--card-border);
     border-radius:14px; padding:20px 22px; display:flex; gap:18px; align-items:flex-start;}
-  .tl-photo{flex:0 0 210px; width:210px; height:150px; border-radius:10px; border:1px dashed #b7a97f;
+  .tl-photocol{flex:0 0 210px; width:210px;}
+  .tl-photo{width:100%; height:150px; border-radius:10px; border:1px dashed #b7a97f;
     display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12.5px; text-align:center; padding:8px; background:#fdfaf1;}
   .tl-photo img{width:100%; height:100%; object-fit:cover; border-radius:10px; display:block;}
   .tl-photo.has{border:none; padding:0; background:none;}
+  .tl-cap{font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:6px;}
   .tl-body h3{font-size:23px; margin-bottom:2px;}
   .tl-body .tl-y{color:var(--teal-dark); font-weight:700; font-size:13.5px; letter-spacing:.06em; text-transform:uppercase;}
   .tl-body p{font-size:17px; line-height:1.5; margin-top:6px;}
@@ -60,7 +62,8 @@
   @media (max-width:640px){
     .tl-head h2{font-size:21px;}
     .tl-card{flex-direction:column;}
-    .tl-photo{flex:none; width:100%; height:150px;}
+    .tl-photocol{flex:none; width:100%;}
+    .tl-photo{width:100%; height:150px;}
   }
 </style>
 </head>
@@ -77,7 +80,10 @@
     </div>
   </div>
   <div class="tl-card" id="tlCard">
-    <div class="tl-photo" id="tlPhoto">Photo of the record<br>coming soon</div>
+    <div class="tl-photocol">
+      <div class="tl-photo" id="tlPhoto">Photo of the record<br>coming soon</div>
+      <div class="tl-cap" id="tlCap" style="display:none"></div>
+    </div>
     <div class="tl-body">
       <div class="tl-y" id="tlYear"></div>
       <h3 id="tlTitle"></h3>
@@ -95,15 +101,15 @@
   /* To finish a point later: set photo to an image URL and link to its Data Portal URL. */
   var POINTS = [
     {year:"Early 1900s", title:"The Oldest Data in the Stacks", text:"The timeline opens with the oldest records the library holds, the starting point of everything on the shelves.", photo:null, link:null},
-    {year:"1917", title:"The Ranger Gusher", text:"The J.H. McCleskey No. 1 comes in near Ranger on October 17, 1917, and Fort Worth becomes the business hub of the boom.", photo:null, link:null},
-    {year:"1918", title:"Burkburnett Blows In", text:"The Fowler farm well touches off the Burkburnett townsite frenzy, with derricks rising in front yards.", photo:null, link:null},
+    {year:"1917", title:"The Ranger Gusher", text:"The J.H. McCleskey No. 1 comes in near Ranger on October 17, 1917, and Fort Worth becomes the business hub of the boom.", photo:"https://oilfw-library.github.io/data-map/ranger-field-1919.jpg", caption:"Field view near Ranger, about 1919. DeGolyer Library, Southern Methodist University.", link:null},
+    {year:"1918", title:"Burkburnett Blows In", text:"The Fowler farm well touches off the Burkburnett townsite frenzy, with derricks rising in front yards.", photo:"https://oilfw-library.github.io/data-map/burkburnett-field-1919.jpg", caption:"The Burkburnett field opposite the Fowler farm, 1919. Library of Congress, public domain.", link:null},
     {year:"1925", title:"Fort Worth Geological Society Founded", text:"Fort Worth's geologists organize the FWGS, the professional community the library would later serve and partner with.", photo:"https://oilfw-library.github.io/data-map/fwgs-logo.png", fit:"contain", link:null},
-    {year:"1981", title:"The First Barnett Well", text:"Mitchell Energy completes the C.W. Slay No. 1 near Newark in Wise County, the discovery well of the Newark East (Barnett Shale) field.", photo:null, link:null},
+    {year:"1981", title:"The First Barnett Well", text:"Mitchell Energy completes the C.W. Slay No. 1 near Newark in Wise County, the discovery well of the Newark East (Barnett Shale) field.", photo:"https://oilfw-library.github.io/data-map/barnett-rig-2008.jpg", caption:"A Barnett Shale rig near Alvarado, Texas, in 2008, standing in for the 1981 discovery well. Photo by David R. Tribble (Loadmaster), CC BY-SA 3.0.", link:null},
     {year:"1985", title:"OILFW Opens Its Doors", text:"The Oil Information Library of Fort Worth formally opens on November 15, 1985. Its first newsletter tallies the starting collection: 4,676 hard-copy logs filed, 11,700 Throckmorton scout tickets in notebooks, some 200,000 logs on microfiche, and the 14,000-page Hollingsworth Paleo Collection, all shelved with the help of more than 1,200 volunteer hours in a single month.", photo:"https://oilfw-library.github.io/data-map/opening-newsletter.jpg", fit:"contain", link:null},
-    {year:"1997\u201398", title:"The Slickwater Breakthrough", text:"Nick Steinsberger's water fracs on Mitchell's S.H. Griffin wells replace expensive gel fracs, and the shale revolution starts in the Fort Worth Basin.", photo:null, link:null},
+    {year:"1997\u201398", title:"The Slickwater Breakthrough", text:"Nick Steinsberger's water fracs on Mitchell's S.H. Griffin wells replace expensive gel fracs, and the shale revolution starts in the Fort Worth Basin.", photo:"https://oilfw-library.github.io/data-map/slickwater-frac-usgs.jpg", caption:"Pumping lake water for a hydraulic fracturing job in the Fayetteville Shale, Arkansas, standing in for the Barnett water fracs. U.S. Geological Survey, public domain.", link:null},
     {year:"2000", title:"The Tornado and the Move", text:"On March 28, 2000, an F3 tornado tears through downtown Fort Worth. Flooding drives the library out of its Mallick Tower home, and it relocates to the basement of the Petroleum Building.", photo:"https://oilfw-library.github.io/data-map/fort-worth-tornado-2000.png", link:null},
     {year:"2000", title:"The Barnett Shale Symposium", text:"On September 28, 2000, the library hosts the Barnett Shale Symposium at the Petroleum Club of Fort Worth, a fundraiser introduced by President Larry Brodon. Bo Henk, Rick Gonzalez, Lance Lammons, Ray Walker, and Scott Reeves present the Barnett's geology and the waterfrac techniques that would help unlock it, years before the play remakes Fort Worth.", photo:"https://oilfw-library.github.io/data-map/barnett-symposium-2000.png", fit:"contain", link:null},
-    {year:"2001", title:"Devon Buys Mitchell", text:"Devon's acquisition of Mitchell Energy turns the Barnett into an industry-wide play; within a few years rigs are drilling beside Fort Worth neighborhoods and the airport.", photo:null, link:null},
+    {year:"2001", title:"Devon Buys Mitchell", text:"Devon's acquisition of Mitchell Energy turns the Barnett into an industry-wide play; within a few years rigs are drilling beside Fort Worth neighborhoods and the airport.", photo:"https://oilfw-library.github.io/data-map/dish-gas-2012.jpg", caption:"A natural gas facility in DISH, Texas, in 2012, standing in for the Barnett build-out that followed the Devon deal. Photo by Jeremy Buckingham, CC BY 2.0.", link:null},
     {year:"2018", title:"Tech Talks Begin: The Hene Course", text:"On February 27\u201328, 2018, the library hosts its first short course: the Fort Worth Geological Society's Basic Well Log Analysis classes, taught by Schlumberger's Paul Hene to nearly 60 students. The library's newsletter calls it a packed house, and the course grows into the library's quarterly Tech Talk series.", photo:"https://oilfw-library.github.io/data-map/hene-course-2018.jpg", link:null},
     {year:"2018", title:"The First Core Workshop", text:"Weatherford Labs fills the house on July 10\u201311, 2018 with a free two-day core evaluation workshop; registration filled the day it opened. Hands-on core workshops have been a library tradition ever since.", photo:"https://oilfw-library.github.io/data-map/weatherford-workshop-2018.jpg", link:null},
     {year:"2018", title:"50,000 Scout Tickets From Range Resources", text:"In September 2018 the library receives an incredible donation: over 50,000 Oklahoma scout tickets from Range Resources, one of the largest single additions to the ticket collection.", photo:null, link:null},
@@ -145,6 +151,8 @@
     var ph = document.getElementById('tlPhoto');
     if (p.photo){ ph.classList.add('has'); ph.innerHTML = '<img src="' + p.photo + '" alt="' + p.title + '">'; var im = ph.querySelector('img'); if (im && p.fit){ im.style.objectFit = p.fit; } ph.style.background = (p.fit === 'contain') ? '#fff' : ''; }
     else { ph.classList.remove('has'); ph.innerHTML = 'Photo of the record<br>coming soon'; }
+    var cap = document.getElementById('tlCap');
+    if (p.caption){ cap.textContent = p.caption; cap.style.display = 'block'; } else { cap.textContent = ''; cap.style.display = 'none'; }
     var lk = document.getElementById('tlLink');
     if (p.link){ lk.href = p.link; lk.style.display = 'inline-block'; } else { lk.style.display = 'none'; }
     if (scroll){
